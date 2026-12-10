@@ -28,6 +28,7 @@ engine | Byte | 30区下的曲目分类，-1：未判断；0：VC；1：非中�
 freq | Byte | 歌曲更新频率等级，0：一天一次，将在未来的版本中废弃
 activity | Byte | 歌曲活跃度，0：普通；1：活跃；2：热门
 recent | Byte | 是否最近投稿，0：否；1：本周新作；2：本日新作
+tracked | Boolean | 是否仍在追踪（定期采集数据），true：追踪中；false：已停止追踪，数据停留在停止时
 member | Object | UP主信息
 laststat | Object | 最近一次更新的数据，若无则为null
 staff | Array | staff数组，若无则为null
@@ -93,6 +94,7 @@ title | String | 分工
   "freq": 0,
   "activity": 2,
   "recent": 0,
+  "tracked": true,
   "member": {
     "sex": "保密",
     "name": "litterzy",
@@ -165,7 +167,7 @@ ps | Integer | 否 | 20 | 1 < x <= 20 | page size， 通用请求参数
 
 ## 响应内容
 
-根据mid参数，查找该用户参与创作的（包括本人投稿和与别人一起的联合投稿）视频的video对象数组。若不存在任何满足条件的对象，则返回空数组。
+根据mid参数，查找该用户参与创作的（包括本人投稿和与别人一起的联合投稿）视频的video对象数组，包括已停止追踪的视频（见`tracked`字段）。若不存在任何满足条件的对象，则返回空数组。
 
 响应头部包含`x-total-count`字段。
 
@@ -184,6 +186,7 @@ start_ts | Integer | 否 | 无 | x > 0 | 视频投稿时间，起始，时间戳
 end_ts | Integer | 否 | 无 | x > 0 | 视频投稿时间，结束，时间戳
 activity | Integer | 否 | 无 | 0, 1, 2 | 视频活跃度，0：普通；1：活跃；2：热门
 recent | Integer | 否 | 无 | 0, 1, 2 | 是否最近投稿，0：否；1：本周新作；2：本日新作
+tracked | Integer | 否 | 1 | -1, 0, 1 | 追踪状态，1：仅追踪中；0：仅已停止追踪；-1：全部
 title | String | 否 | 无 | / | 视频标题（包含该部分）
 up | String | 否 | 无 | / | UP主昵称（包含该部分）
 order_by | String | 否 | pubdate | [pubdate, view, danmaku, reply, favorite, coin, share, like] | 排序依据
@@ -193,7 +196,7 @@ ps | Integer | 否 | 20 | 1 < x <= 20 | page size， 通用请求参数
 
 ## 响应内容
 
-根据请求的参数查找到的video对象数组。若不存在任何满足条件的对象，则返回空数组。
+根据请求的参数查找到的video对象数组。默认只返回追踪中的视频，`tracked=-1`可同时查看已停止追踪的视频。若不存在任何满足条件的对象，则返回空数组。
 
 响应头部包含`x-total-count`字段。
 

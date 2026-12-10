@@ -69,6 +69,9 @@ ps | Integer | 否 | 20 | 1 < x <= 20 | page size， 通用请求参数
 > [!Note]
 > 视频更新之时也会对staff列表的信息进行更新，`attr`为`staff`（staff增/删）或`staff.title`（staff分工更改）。
 
+> [!Note]
+> 追踪状态变化时`attr`为`tracked`，`oldval`/`newval`为`1`（追踪中）或`0`（已停止追踪）。
+
 ## 响应内容
 
 根据请求的参数查找到的video_log对象数组。若不存在任何满足条件的对象，则返回空数组。
